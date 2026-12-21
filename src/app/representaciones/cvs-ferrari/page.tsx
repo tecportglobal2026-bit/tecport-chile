@@ -1,0 +1,26 @@
+import Image from "next/image";
+import PageHero from "@/components/PageHero";
+import SiteShell from "@/components/SiteShell";
+import TextGrid from "@/components/TextGrid";
+import { cvsFerrari } from "@/lib/content";
+import { paragraphClass } from "@/lib/ui";
+
+export default function CvsFerrariPage() {
+  return (
+    <SiteShell>
+      <PageHero title="CVS Ferrari" image="/images/cl-representaciones.jpg" />
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <Image
+          src="/images/cvsblanco.png"
+          alt="CVS Ferrari"
+          width={180}
+          height={120}
+          className="mb-8 h-14 w-auto object-contain"
+          style={{ width: "auto" }}
+        />
+        <p className={`mb-10 ${paragraphClass}`}>{cvsFerrari.intro}</p>
+        <TextGrid items={cvsFerrari.items} />
+      </section>
+    </SiteShell>
+  );
+}

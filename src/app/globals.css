@@ -1,26 +1,254 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/static/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/static/Montserrat-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/static/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/static/Montserrat-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-primary: #003558;
+  --color-secondary: #676867;
+  --color-accent: #ce5d2a;
+  --color-accent-hover: #b04d1e;
+  --color-white: #ffffff;
+  --color-gold: #df9b1b;
+  --color-light: #cfd1d2;
+  --font-sans: "Montserrat", sans-serif;
+  --font-heading: "Montserrat", sans-serif;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+html {
+  font-size: 12px;
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #003558;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #001f33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ce5d2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e0703b;
+}
+
+.btn-hover-effect {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-hover-effect:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 25px -5px rgba(206, 93, 42, 0.4), 0 10px 10px -5px rgba(206, 93, 42, 0.3);
+}
+
+a {
+  color: inherit;
+}
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+
+.home-specials-cards {
+  padding: 64px 0;
+}
+
+.home-specials-cards__sticky {
+  padding: 8px 0 24px;
+  background-color: #003558;
+}
+
+.home-specials-cards__viewport {
+  overflow-x: auto;
+  padding: 16px 0 32px;
+  scrollbar-width: none;
+}
+
+.home-specials-cards__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.home-specials-cards__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+}
+
+.home-specials-cards__card {
+  display: flex;
+  width: 280px;
+  min-height: 180px;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 24px;
+}
+
+.home-specials-cards__card p {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .home-specials-cards__track {
+    padding: 0 48px;
+  }
+
+  .home-specials-cards__card {
+    width: 380px;
+    min-height: 200px;
+    padding: 32px;
+  }
+
+  .home-specials-cards__card p {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .home-specials-cards[data-mode="scrolly"] {
+    height: 320vh;
+    margin-top: 48px;
+    padding: 0;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 88px;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__viewport {
+    overflow: hidden;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__track {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__card {
+    transition:
+      min-height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+      translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s,
+      background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__card--waiting {
+    opacity: 0;
+    translate: 0 65vh;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__viewport.is-revealed .home-specials-cards__card--waiting {
+    opacity: 1;
+    translate: 0;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__card--active {
+    min-height: 260px;
+    border-color: rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+    translate: 0 -10px;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__card--passed {
+    min-height: 200px;
+    opacity: 1;
+    translate: 0;
+  }
+
+  .home-specials-cards[data-mode="scrolly"] .home-specials-cards__viewport:not(.is-revealed) .home-specials-cards__card {
+    opacity: 0;
+    translate: 0 65vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-specials-cards__card {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }

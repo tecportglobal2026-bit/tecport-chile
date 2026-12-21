@@ -1,69 +1,90 @@
 import Image from "next/image";
+import Link from "next/link";
+import EquipmentShowcase from "@/components/EquipmentShowcase";
+import Hero from "@/components/Hero";
+import HomeContact from "@/components/HomeContact";
+import HomeFeatures from "@/components/HomeFeatures";
+import HomeIntro from "@/components/HomeIntro";
+import HomeSpecials from "@/components/HomeSpecials";
+import SiteShell from "@/components/SiteShell";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <SiteShell>
+      <Hero />
+      <HomeIntro />
+      <HomeFeatures />
+      <section className="bg-primary py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 md:grid-cols-2">
+          <Link
+            href="/servicios"
+            className="group relative aspect-video overflow-hidden rounded-xl shadow-xl"
           >
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/cl-servicios.jpg"
+              alt="Servicios"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-[2000ms] group-hover:scale-110"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="absolute inset-0 bg-black/40 transition duration-500 group-hover:bg-black/20" />
+            <h2 className="absolute inset-0 flex items-center px-8 font-heading text-3xl font-bold uppercase tracking-tight text-white drop-shadow-lg md:px-12 md:text-5xl">
+              Servicios
+            </h2>
+          </Link>
+
+          <div className="relative aspect-video overflow-hidden rounded-xl shadow-xl">
+            <Image
+              src="/images/cl-representaciones.jpg"
+              alt="Representaciones"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40" />
+            <h2 className="absolute inset-0 flex items-center px-8 font-heading text-3xl font-bold uppercase tracking-tight text-white drop-shadow-lg md:px-12 md:text-5xl">
+              Representaciones
+            </h2>
+          </div>
+
+          <Link
+            href="/servicios-especiales"
+            className="group relative aspect-video overflow-hidden rounded-xl shadow-xl"
           >
-            Documentation
-          </a>
+            <Image
+              src="/images/cl-servicios-especiales.jpg"
+              alt="Servicios especiales"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-[2000ms] group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-black/40 transition duration-500 group-hover:bg-black/20" />
+            <h2 className="absolute inset-0 flex items-center px-8 font-heading text-3xl font-bold uppercase tracking-tight text-white drop-shadow-lg md:px-12 md:text-5xl">
+              Servicios especiales
+            </h2>
+          </Link>
+
+          <Link
+            href="/repuestos"
+            className="group relative aspect-video overflow-hidden rounded-xl shadow-xl"
+          >
+            <Image
+              src="/images/cl-repuestos.jpg"
+              alt="Repuestos"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-[2000ms] group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-black/40 transition duration-500 group-hover:bg-black/20" />
+            <h2 className="absolute inset-0 flex items-center px-8 font-heading text-3xl font-bold uppercase tracking-tight text-white drop-shadow-lg md:px-12 md:text-5xl">
+              Repuestos
+            </h2>
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+      <EquipmentShowcase />
+      <HomeSpecials />
+      <HomeContact />
+    </SiteShell>
   );
 }
