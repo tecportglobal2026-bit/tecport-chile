@@ -8,9 +8,11 @@ export default function DenunciasInternasPage() {
   return (
     <SiteShell>
       <PageHero title="Denuncias Internas" image="/images/cl-banner-04.jpg" />
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-2">
-        <p className={paragraphClass}>{denunciasInternasTexto}</p>
-        <InternalComplaintForm />
+      <section className="bg-white px-6 py-16 md:px-12">
+        <div className="mx-auto max-w-4xl">
+          <p className={`mb-10 ${paragraphClass}`}>{denunciasInternasTexto}</p>
+          <InternalComplaintForm />
+        </div>
       </section>
     </SiteShell>
   );

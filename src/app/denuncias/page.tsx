@@ -8,9 +8,11 @@ export default function DenunciasPage() {
   return (
     <SiteShell>
       <PageHero title="Denuncias" image="/images/cl-banner-05.jpg" />
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-2">
-        <p className={paragraphClass}>{denunciasTexto}</p>
-        <ComplaintForm />
+      <section className="bg-white px-6 py-16 md:px-12">
+        <div className="mx-auto max-w-4xl">
+          <p className={`mb-10 ${paragraphClass}`}>{denunciasTexto}</p>
+          <ComplaintForm />
+        </div>
       </section>
     </SiteShell>
   );

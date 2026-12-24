@@ -36,7 +36,7 @@ export default function HomeFeatures() {
   );
 
   return (
-    <section ref={sectionRef} className="bg-primary px-6 py-16 text-white md:px-12 md:py-20">
+    <section ref={sectionRef} className="bg-white px-6 py-12 md:px-12 md:py-16">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 text-center md:grid-cols-3 md:gap-8">
         {homeFeatures.map((feature) => (
           <article
@@ -53,7 +53,7 @@ export default function HomeFeatures() {
                 className="h-24 w-auto object-contain md:h-28"
               />
             </div>
-            <p className="max-w-xs font-sans text-base font-medium leading-relaxed text-white md:text-lg">
+            <p className="max-w-xs font-sans text-base font-medium leading-relaxed text-secondary md:text-lg">
               {feature.text}
             </p>
           </article>

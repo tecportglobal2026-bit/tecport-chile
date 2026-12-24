@@ -4,9 +4,9 @@ export default function TextGrid({ items }: { items: string[] }) {
       {items.map((item) => (
         <article
           key={item}
-          className="rounded-[18px] border border-white/10 bg-white/5 px-6 py-5"
+          className="rounded-[18px] border border-primary/10 bg-white px-6 py-5"
         >
-          <p className="font-sans text-base leading-relaxed text-white/85 md:text-lg">{item}</p>
+          <p className="font-sans text-base leading-relaxed text-secondary md:text-lg">{item}</p>
         </article>
       ))}
     </div>

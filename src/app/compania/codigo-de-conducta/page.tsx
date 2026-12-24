@@ -24,7 +24,7 @@ export default function CodigoConductaPage() {
               </p>
             ))}
             {section.items.length > 0 && (
-              <ul className="list-disc space-y-3 pl-5 text-sm md:text-base leading-relaxed text-white/70 font-sans">
+              <ul className="list-disc space-y-3 pl-5 text-sm md:text-base leading-relaxed text-secondary font-sans">
                 {section.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

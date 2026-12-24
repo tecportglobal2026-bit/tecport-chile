@@ -7,23 +7,33 @@ export default function ContactoPage() {
   return (
     <SiteShell>
       <PageHero title="Contacto" image="/images/cl-banner-02.jpg" />
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-2">
-        <div className="space-y-6">
-          {contactos.map((person) => (
-            <article key={person.email} className="border-b border-white/10 pb-5">
-              <p className="font-heading text-[9px] font-extrabold uppercase tracking-widest text-accent">
-                {person.role}
-              </p>
-              <h2 className="mt-1 font-heading text-xl font-extrabold uppercase tracking-tight text-white">
-                {person.name}
-              </h2>
-              <a href={`mailto:${person.email}`} className="text-sm text-light hover:text-white">
-                {person.email}
-              </a>
-            </article>
-          ))}
+      <section className="bg-white px-6 py-16 md:px-12">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 w-[180px] bg-primary px-4 py-1.5">
+            <h2 className="font-sans text-sm font-black uppercase tracking-wide text-white">
+              Contactos
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-4">
+            {contactos.map((person) => (
+              <article key={person.email} className="p-1">
+                <h3 className="mb-1.5 font-sans text-base font-bold uppercase leading-tight text-accent">
+                  {person.role}
+                </h3>
+                <p className="font-sans text-base font-bold leading-snug text-primary">{person.name}</p>
+                <a
+                  href={`mailto:${person.email}`}
+                  className="mt-1 block font-sans text-base leading-snug text-primary hover:text-accent"
+                >
+                  {person.email}
+                </a>
+              </article>
+            ))}
+          </div>
+          <div className="mx-auto mt-16 max-w-4xl">
+            <ContactForm />
+          </div>
         </div>
-        <ContactForm />
       </section>
     </SiteShell>
   );

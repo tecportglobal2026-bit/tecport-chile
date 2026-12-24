@@ -40,6 +40,46 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-primary: #003558;
   --color-secondary: #676867;
@@ -50,6 +90,7 @@
   --color-light: #cfd1d2;
   --font-sans: "Montserrat", sans-serif;
   --font-heading: "Montserrat", sans-serif;
+  --font-subtitle: "Plus Jakarta Sans", sans-serif;
   --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
 }
 
@@ -75,8 +116,8 @@ body {
 
 body {
   margin: 0;
-  background-color: #003558;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #676867;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -106,8 +147,10 @@ body {
   box-shadow: 0 20px 25px -5px rgba(206, 93, 42, 0.4), 0 10px 10px -5px rgba(206, 93, 42, 0.3);
 }
 
-a {
-  color: inherit;
+@layer base {
+  a {
+    color: inherit;
+  }
 }
 
 input,

@@ -2,8 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Field, inputClass } from "@/components/FormFields";
 import { accentButtonClass } from "@/lib/ui";
+
+const adminInputClass =
+  "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/20 focus:border-accent focus:outline-none";
 
 export default function AdminLoginForm() {
   const router = useRouter();
@@ -38,17 +40,15 @@ export default function AdminLoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      <Field label="Correo">
-        <input name="email" type="email" required className={inputClass} />
-      </Field>
-      <Field label="Clave">
-        <input name="password" type="password" required className={inputClass} />
-      </Field>
-      <button
-        type="submit"
-        disabled={sending}
-        className={accentButtonClass}
-      >
+      <label className="block">
+        <span className="mb-2 block font-sans text-sm text-light">Correo</span>
+        <input name="email" type="email" required className={adminInputClass} />
+      </label>
+      <label className="block">
+        <span className="mb-2 block font-sans text-sm text-light">Clave</span>
+        <input name="password" type="password" required className={adminInputClass} />
+      </label>
+      <button type="submit" disabled={sending} className={accentButtonClass}>
         Ingresar
       </button>
       {status && <p className="text-sm text-light">{status}</p>}

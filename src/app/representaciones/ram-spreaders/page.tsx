@@ -10,14 +10,16 @@ export default function RamSpreadersPage() {
     <SiteShell>
       <PageHero title="Ram Spreaders" image="/images/cl-banner-03.jpg" />
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <Image
-          src="/images/RAMblanco.png"
-          alt="Ram Spreaders"
-          width={220}
-          height={80}
-          className="mb-8 h-12 w-auto object-contain"
-          style={{ width: "auto" }}
-        />
+        <div className="mb-8 inline-flex rounded-xl bg-primary px-5 py-4">
+          <Image
+            src="/images/RAMblanco.png"
+            alt="Ram Spreaders"
+            width={220}
+            height={80}
+            className="h-12 w-auto object-contain"
+            style={{ width: "auto" }}
+          />
+        </div>
         <p className={`mb-10 ${paragraphClass}`}>{ramSpreaders.intro}</p>
         <TextGrid items={ramSpreaders.items} />
       </section>
