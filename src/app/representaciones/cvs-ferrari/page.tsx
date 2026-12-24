@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SiteShell from "@/components/SiteShell";
 import TextGrid from "@/components/TextGrid";
 import { cvsFerrari } from "@/lib/content";
 import { paragraphClass } from "@/lib/ui";
+
+export const metadata: Metadata = {
+  title: "CVS Ferrari",
+  description: "Mantenimiento de equipos portacontenedores de todas las marcas: preventivos, correctivos, mejoras e integración de sistemas.",
+  alternates: { canonical: "/representaciones/cvs-ferrari" },
+};
 
 export default function CvsFerrariPage() {
   return (

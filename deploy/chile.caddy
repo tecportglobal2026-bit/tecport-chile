@@ -1,0 +1,21 @@
+tecport.cl {
+	redir https://www.tecport.cl{uri} permanent
+}
+
+www.tecport.cl {
+	encode zstd gzip
+	request_body {
+		max_size 2MB
+	}
+	header {
+		# HSTS desactivado durante la transición: la web anterior (hosting GoDaddy) no tiene HTTPS
+		# y, si hubiera que volver a ella, los navegadores con HSTS no podrían abrirla.
+		# Activar cuando la web nueva esté estable y el hosting antiguo dado de baja:
+		# Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	reverse_proxy chile-web:3000
+}

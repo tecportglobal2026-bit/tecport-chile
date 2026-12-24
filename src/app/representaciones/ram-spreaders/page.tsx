@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import SiteShell from "@/components/SiteShell";
 import TextGrid from "@/components/TextGrid";
 import { ramSpreaders } from "@/lib/content";
 import { paragraphClass } from "@/lib/ui";
+
+export const metadata: Metadata = {
+  title: "Ram Spreaders",
+  description: "Mantenimiento de spreaders de todas las marcas: preventivos, correctivos, mejoras e integración de sistemas.",
+  alternates: { canonical: "/representaciones/ram-spreaders" },
+};
 
 export default function RamSpreadersPage() {
   return (

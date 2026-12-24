@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import ComplaintForm from "@/components/ComplaintForm";
 import PageHero from "@/components/PageHero";
 import SiteShell from "@/components/SiteShell";
 import { denunciasTexto } from "@/lib/content";
 import { paragraphClass } from "@/lib/ui";
+
+export const metadata: Metadata = {
+  title: "Denuncias",
+  description: "Canal de denuncias de ética de TECPORT CHILE para colaboradores, clientes, proveedores y comunidad. Permite denuncias anónimas.",
+  alternates: { canonical: "/denuncias" },
+};
 
 export default function DenunciasPage() {
   return (

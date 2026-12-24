@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
 import SiteShell from "@/components/SiteShell";
 import { contactos } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Contacto",
+  description: "Contacta al equipo de TECPORT CHILE: área comercial, operaciones, servicios de grúas y repuestos.",
+  alternates: { canonical: "/contacto" },
+};
 
 export default function ContactoPage() {
   return (

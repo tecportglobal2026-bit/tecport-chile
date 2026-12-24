@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SiteShell from "@/components/SiteShell";
 import { codigoIntro, codigoSecciones } from "@/lib/content";
 import { paragraphClass, sectionTitleClass } from "@/lib/ui";
+
+export const metadata: Metadata = {
+  title: "Código de Conducta",
+  description: "Código de Conducta del Grupo Tecport: ética en los negocios, seguridad y salud en el trabajo y cuidado del medioambiente.",
+  alternates: { canonical: "/compania/codigo-de-conducta" },
+};
 
 export default function CodigoConductaPage() {
   return (

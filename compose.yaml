@@ -1,0 +1,75 @@
+name: tecport-chile
+
+x-logging: &default-logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+# La URL de la base se arma aquí; POSTGRES_PASSWORD sale de .env (solo letras y números: openssl rand -hex 24).
+x-database-url: &database-url
+  DATABASE_URL: postgresql://tecport_chile:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}@db:5432/tecport_chile?schema=public
+
+services:
+  # PostgreSQL propio de tecport-chile: no comparte servidor ni red con otros proyectos.
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_DB: tecport_chile
+      POSTGRES_USER: tecport_chile
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tecport_chile -d tecport_chile"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+    cpus: 0.5
+
+  # Tarea de un solo uso en cada arranque: aplica migraciones y crea/actualiza el usuario admin.
+  migrate:
+    build: { context: ., target: build }
+    image: tecport-chile-build:local
+    logging: *default-logging
+    env_file: .env
+    environment: *database-url
+    command: ["sh", "-c", "npx prisma migrate deploy && node prisma/seed.js"]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+    restart: "no"
+
+  web:
+    build: { context: ., target: runtime }
+    image: tecport-chile-web:local
+    restart: unless-stopped
+    logging: *default-logging
+    env_file: .env
+    environment: *database-url
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks:
+      internal: {}
+      edge:
+        aliases: [chile-web]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 384m
+    cpus: 0.5
+
+networks:
+  internal:
+    internal: true   # red privada web <-> base de datos, sin salida a internet
+  edge:
+    external: true
+    name: tecport-edge
+
+volumes:
+  db:

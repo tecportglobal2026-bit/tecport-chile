@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
 import { cleanText, isEmail } from "@/lib/forms";
+import { graphComplaintsTo, graphSend, notificationHtml } from "@/lib/graph-mail";
 import { prisma } from "@/lib/prisma";
+import { clientIp, createRateLimiter } from "@/lib/rate-limit";
+
+// Anti-spam: 3 denuncias por cada 10 minutos por IP. La IP no se guarda.
+const rateLimited = createRateLimiter(3, 10 * 60_000);
 
 export async function POST(request: Request) {
+  if (rateLimited(clientIp(request))) {
+    return NextResponse.json({ error: "Demasiados envíos. Intenta de nuevo en unos minutos." }, { status: 429 });
+  }
+
   try {
     const body = await request.json();
     const anonymous = Boolean(body.anonymous);
@@ -32,6 +41,30 @@ export async function POST(request: Request) {
         phone: anonymous ? null : phone,
       },
     });
+
+    // Solo se avisa si MAIL_COMPLAINTS_TO está configurado (confidencialidad). Si no, queda en /admin.
+    const recipients = graphComplaintsTo();
+    if (recipients.length > 0) {
+      await graphSend({
+        to: recipients,
+        subject: anonymous ? "Nueva denuncia anónima | Tecport Chile" : `Nueva denuncia | Tecport Chile | ${name}`,
+        html: notificationHtml({
+          title: anonymous ? "Nueva denuncia anónima" : "Nueva denuncia",
+          intro: "Se ha recibido una denuncia en el canal de denuncias de tecport.cl:",
+          rows: anonymous
+            ? [["Denuncia", message]]
+            : [
+                ["Nombre", name],
+                ["Rut / DNI", documentId],
+                ["Correo", email],
+                ["Teléfono", phone],
+                ["Denuncia", message],
+              ],
+          footer: "Información confidencial. También está guardada en el panel de administración.",
+        }),
+        replyTo: anonymous ? undefined : email,
+      });
+    }
 
     return NextResponse.json({ ok: true });
   } catch {
